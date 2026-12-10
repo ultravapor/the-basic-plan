@@ -34,8 +34,16 @@ async function getUrls() {
 }
 
 async function main() {
-  const urlList = await getUrls();
-  if (urlList.length === 0) throw new Error('제출할 URL이 없습니다.');
+  const all = await getUrls();
+  // HOST(우리 도메인) URL만 제출 — 사이트맵이 바뀌었거나 다른 사이트를 가리켜도
+  // 우리 키로 엉뚱한 URL이 색인 요청되는 것을 막는다.
+  const urlList = all.filter((u) => {
+    try { return new URL(u).host === HOST; } catch { return false; }
+  });
+  if (urlList.length === 0) {
+    console.log(`IndexNow 건너뜀: ${HOST} URL이 사이트맵에 없습니다 (가져온 ${all.length}개).`);
+    return;
+  }
 
   const res = await fetch('https://api.indexnow.org/indexnow', {
     method: 'POST',
@@ -52,7 +60,9 @@ async function main() {
   }
 }
 
+// IndexNow는 발행 파이프라인의 보조 핑이다. 실패해도 재빌드/발행을 막지 않도록
+// 오류는 경고만 남기고 정상 종료(exit 0)한다.
 main().catch((e) => {
-  console.error('IndexNow 오류:', e.message);
-  process.exit(1);
+  console.warn('IndexNow 건너뜀(오류):', e.message);
+  process.exit(0);
 });
