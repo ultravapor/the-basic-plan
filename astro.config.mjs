@@ -4,10 +4,11 @@ import sitemap from '@astrojs/sitemap';
 import remarkBreaks from 'remark-breaks';
 import { NOINDEX_PATHS } from './src/noindex-paths.mjs';
 
-// 배포 도메인이 정해지면 여기만 바꾸면 됩니다 (예: https://www.thebasicplan.co.kr)
-// 지금은 무료 배포용 임시 주소. sitemap/canonical/JSON-LD가 전부 이 값을 씁니다.
+// 배포 도메인이 정해지면 여기만 바꾸면 됩니다.
+// 메인 도메인(www.thebasicplan.co.kr)은 아임웹으로 이전 — 이 콘텐츠 사이트는
+// Vercel 기본 주소로 운영한다. sitemap/canonical/JSON-LD가 전부 이 값을 쓴다.
 export default defineConfig({
-  site: 'https://www.thebasicplan.co.kr',
+  site: 'https://the-basic-plan.vercel.app',
   trailingSlash: 'always',
   // 광고 랜딩 등 noindex 페이지는 사이트맵에서 제외 (src/noindex-paths.mjs)
   integrations: [sitemap({ filter: (page) => !NOINDEX_PATHS.includes(new URL(page).pathname) })],

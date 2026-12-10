@@ -40,4 +40,4 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-Sitemap: https://www.thebasicplan.co.kr/sitemap-index.xml
+Sitemap: https://the-basic-plan.vercel.app/sitemap-index.xml

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
 import { NOINDEX_PATHS } from '../src/noindex-paths.mjs';
 
-const site = 'https://www.thebasicplan.co.kr';
+const site = 'https://the-basic-plan.vercel.app';
 const dist = new URL('../dist/', import.meta.url);
 const root = fileURLToPath(dist);
 function walk(dir) {
